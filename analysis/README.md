@@ -3,8 +3,7 @@
  -  `pb0.py`: analysis of the sboxes and their anfs, see `pb0.log` for the output
  -  `nonces.py`: analyis predictability of nonce characters, doesn't confirm const difference between them.
  -  `msgkey_ana.py`: message key analysis refered to in the writeup
- -  `boxperm-visu.py`:
- -  `check-state.py`:
+ -  `boxperm-visu.py`: visualizing and analyzing the box permutation
  -  `checkbitperm.py`: verifies bit permutation from reverse engineered code vs the one published by the cryptomuseum the cryptomuseum one looks incompatible with the one from the firmware dump.
  -  `count-pt-bits.py`: counts set bits in various alphabets and test strings
  -  `ctrlwords.py`: analyzes changes in the ctrl variable over the 8 rounds
