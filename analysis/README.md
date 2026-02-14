@@ -1,0 +1,23 @@
+# Files and directories
+
+ -  `pb0.py`: analysis of the sboxes and their anfs, see `pb0.log` for the output
+ -  `nonces.py`: analyis predictability of nonce characters, doesn't confirm const difference between them.
+ -  `msgkey_ana.py`: message key analysis refered to in the writeup
+ -  `boxperm-visu.py`:
+ -  `check-state.py`:
+ -  `checkbitperm.py`: verifies bit permutation from reverse engineered code vs the one published by the cryptomuseum the cryptomuseum one looks incompatible with the one from the firmware dump.
+ -  `count-pt-bits.py`: counts set bits in various alphabets and test strings
+ -  `ctrlwords.py`: analyzes changes in the ctrl variable over the 8 rounds
+ -  `scramble.py`: analyzes the scrambling algorithm that takes the plaintext and transforms it into groups of 5 chars
+ -  `solve_eq.py`: solves: 11 = x ^ (x<<1), x = 0xf9
+ -  `updctrlvar.py`: control variable updates analysis, see `updctrlvar.log` for output
+ -  `emu/`: all kind of experiments using the python-based emulator
+ -  `lfsr.c`: testing the lfsr
+ -  `nonces.c`: generates cipherstream from different nonces but same keys
+ -  `nonces.py`: analyis predictability of nonce characters, doesn't confirm const difference between them.
+ -  `raw.c`: enumerates all cipherstreams from the same nonce, the log of this is 1.6GB big
+ -  `sbt.c`: interim version of the implementation of the crypto algorithm 
+ -  `angr-1b45.py` and `emu-1b45.c`: runs some angr symbolic analysis on the 5grp memory transformation from fn1b45. this is probably the conversion to 5 letter groups.
+ -  `scramble.py` & `scramble.log`: analyzes the scrambling algorithm that takes the plaintext and transforms it into groups of 5 chars
+ -  `sbt-unscramble.c`: implements the unscramble function
+ -  `counter.c`: how quickly can we count up to 56 bits?
