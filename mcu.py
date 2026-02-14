@@ -1,4 +1,5 @@
 # taken from https://github.com/estarq/i8051emu (c) Paul Lloyd - MIT license
+# (mostly the SUBB ops) improved by stf
 from typing import Tuple, Union
 
 class Microcontroller:
