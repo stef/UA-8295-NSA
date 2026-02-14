@@ -1,0 +1,5 @@
+.arch/
+.zshhistory
+__pycache__/
+_minted-writeup/
+writeup.tex
