@@ -4,6 +4,20 @@
 
 typedef uint8_t bool;
 
+// Addresses
+// 0x25 [8] copy of LFSR/cryptovariable
+//     0x25 is set to 0x9c at the beginning of the mainloop.
+// 0x2d [8] LFSR/crypto variable
+// 0x35 [7] effective crypto variable
+// 0x3f [1] index into cipherblock for next byte to xor with, 0x2c..0x34
+// 0x7f41 [8] = cryptovariable/state
+// 0x72d7 [15] crypto key - keyed in via keyboard
+
+static uint8_t ctrlvar[7];      // INTMEM[0x35..0x3c]
+static uint8_t cipherblock_idx; // INTMEM[0x3f]
+static uint8_t cipherblock[8];  // INTMEM[0x2d..0x34]
+static uint8_t state[8]; // EXTMEM[0x7f41..0x7f49]
+
 uint8_t INTMEM[256] = {0};
 uint8_t EXTMEM[65536] = {0};
 uint8_t PROGMEM[32768] = {0};
@@ -28,19 +42,6 @@ static const uint8_t fixed_key[15]="2V58RGKLXN49TKD"; // 0x2c4d
     printf("%02x", ctrlvar[iter]); }       \
   printf("\n");
 
-#define BIT(B,n) ((INTMEM[B] >> n) & 1)
-#define BITv(B,n) ((B >> n) & 1)
-#define BYTE(B7,B6,B5,B4,B3,B2,B1,B0) ((B7 << 7) | (B6 << 6) | (B5 << 5) | (B4 << 4) | (B3 << 3) | (B2 << 2) | (B1 << 1) | B0)
-
-static uint8_t assign_bit(const uint8_t dst, const int bit, const int pos) {
-  return (dst & ~(1U << pos)) | (bit << pos);
-}
-
-static uint8_t rrc(const uint8_t val, const uint8_t cf_in, uint8_t *cf_out) {
-  *cf_out = val & 1;
-  return (cf_in << 7) | (val >> 1);
-}
-
 const uint8_t SBOX[128] = {0xF4, 0xAF, 0x8A, 0xD1, 0x3B, 0x02, 0xE8, 0x20,
                            0xCD, 0x65, 0x96, 0x1C, 0x47, 0xB3, 0x79, 0x5E,
                            0x18, 0x8B, 0xE3, 0xAE, 0x7D, 0x4A, 0x94, 0xDF,
@@ -58,18 +59,19 @@ const uint8_t SBOX[128] = {0xF4, 0xAF, 0x8A, 0xD1, 0x3B, 0x02, 0xE8, 0x20,
                            0x18, 0x5D, 0x47, 0x6E, 0xC5, 0xA0, 0x9B, 0xFA,
                            0x32, 0xE3, 0x8C, 0x01, 0xDF, 0x74, 0x29, 0xB6};
 
-// Addresses
-// 0x25 [8] copy of LFSR/cryptovariable
-//     0x25 is set to 0x9c at the beginning of the mainloop.
-// 0x2d [8] LFSR/crypto variable
-// 0x35 [7] effective crypto variable
-// 0x3f [1] index into cipherblock for next byte to xor with, 0x2c..0x34
-// 0x7f41 [8] = cryptovariable/state
+#define BITv(B,n) ((B >> n) & 1)
+#define BYTE(B7,B6,B5,B4,B3,B2,B1,B0) ((B7 << 7) | (B6 << 6) | (B5 << 5) | (B4 << 4) | (B3 << 3) | (B2 << 2) | (B1 << 1) | B0)
 
-static uint8_t ctrlvar[7];      // INTMEM[0x35..0x3c]
-static uint8_t cipherblock_idx; // INTMEM[0x3f]
-static uint8_t cipherblock[8];  // INTMEM[0x2d..0x34]
-static uint8_t state[8]; // EXTMEM[0x7f41..0x7f49]
+static uint8_t assign_bit(const uint8_t dst, const int bit, const int pos) {
+  return (dst & ~(1U << pos)) | (bit << pos);
+}
+
+static uint8_t rrc(const uint8_t val, const uint8_t cf_in, uint8_t *cf_out) {
+  *cf_out = val & 1;
+  return (cf_in << 7) | (val >> 1);
+}
+
+
 
 /*?*/ void sbt(uint8_t cb_start) { // fn_1d20
   // main function doing the dance called only from sbt_full() and sbt_short()
@@ -108,14 +110,14 @@ static uint8_t state[8]; // EXTMEM[0x7f41..0x7f49]
   TRACE(0x1d60);
 
   // step 2 - fixed bit permutation
-  cipherblock[4] = BYTE(BITv(fillcopy[2],5),BITv(fillcopy[6],4),BITv(fillcopy[4],7),BITv(fillcopy[0],6),BITv(fillcopy[5],6),BITv(fillcopy[7],7),BITv(fillcopy[3],5),BITv(fillcopy[1],2));
-  cipherblock[5] = BYTE(BITv(fillcopy[6],5),BITv(fillcopy[4],2),BITv(fillcopy[3],6),BITv(fillcopy[5],2),BITv(fillcopy[1],7),BITv(fillcopy[2],6),BITv(fillcopy[7],4),BITv(fillcopy[0],2));
-  cipherblock[6] = BYTE(BITv(fillcopy[5],0),BITv(fillcopy[7],2),BITv(fillcopy[1],4),BITv(fillcopy[3],4),BITv(fillcopy[4],6),BITv(fillcopy[6],1),BITv(fillcopy[0],0),BITv(fillcopy[2],1));
-  cipherblock[7] = BYTE(BITv(fillcopy[6],6),BITv(fillcopy[0],4),BITv(fillcopy[1],1),BITv(fillcopy[7],0),BITv(fillcopy[3],7),BITv(fillcopy[2],7),BITv(fillcopy[4],0),BITv(fillcopy[5],3));
   cipherblock[0] = BYTE(BITv(fillcopy[4],4),BITv(fillcopy[1],5),BITv(fillcopy[3],1),BITv(fillcopy[7],6),BITv(fillcopy[0],5),BITv(fillcopy[6],0),BITv(fillcopy[5],7),BITv(fillcopy[2],3));
   cipherblock[1] = BYTE(BITv(fillcopy[3],2),BITv(fillcopy[0],7),BITv(fillcopy[7],1),BITv(fillcopy[1],0),BITv(fillcopy[6],3),BITv(fillcopy[4],5),BITv(fillcopy[5],4),BITv(fillcopy[2],0));
   cipherblock[2] = BYTE(BITv(fillcopy[7],5),BITv(fillcopy[3],3),BITv(fillcopy[1],3),BITv(fillcopy[5],1),BITv(fillcopy[0],3),BITv(fillcopy[2],4),BITv(fillcopy[6],2),BITv(fillcopy[4],1));
   cipherblock[3] = BYTE(BITv(fillcopy[5],5),BITv(fillcopy[3],0),BITv(fillcopy[0],1),BITv(fillcopy[4],3),BITv(fillcopy[1],6),BITv(fillcopy[6],7),BITv(fillcopy[2],2),BITv(fillcopy[7],3));
+  cipherblock[4] = BYTE(BITv(fillcopy[2],5),BITv(fillcopy[6],4),BITv(fillcopy[4],7),BITv(fillcopy[0],6),BITv(fillcopy[5],6),BITv(fillcopy[7],7),BITv(fillcopy[3],5),BITv(fillcopy[1],2));
+  cipherblock[5] = BYTE(BITv(fillcopy[6],5),BITv(fillcopy[4],2),BITv(fillcopy[3],6),BITv(fillcopy[5],2),BITv(fillcopy[1],7),BITv(fillcopy[2],6),BITv(fillcopy[7],4),BITv(fillcopy[0],2));
+  cipherblock[6] = BYTE(BITv(fillcopy[5],0),BITv(fillcopy[7],2),BITv(fillcopy[1],4),BITv(fillcopy[3],4),BITv(fillcopy[4],6),BITv(fillcopy[6],1),BITv(fillcopy[0],0),BITv(fillcopy[2],1));
+  cipherblock[7] = BYTE(BITv(fillcopy[6],6),BITv(fillcopy[0],4),BITv(fillcopy[1],1),BITv(fillcopy[7],0),BITv(fillcopy[3],7),BITv(fillcopy[2],7),BITv(fillcopy[4],0),BITv(fillcopy[5],3));
   TRACE(0x1e30);
 
   // 1e30
