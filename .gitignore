@@ -3,3 +3,11 @@
 __pycache__/
 _minted-writeup/
 writeup.tex
+attacks/bruteforce
+analysis/counter
+analysis/emu-1b45
+analysis/lfsr
+analysis/nonces
+analysis/raw
+analysis/sbt-unscramble
+analysis/sbt
