@@ -4,6 +4,15 @@
 #include <stdarg.h>
 #include "sbt.h"
 
+// Addresses
+// 0x25 [8] copy of LFSR/cryptovariable
+//     0x25 is set to 0x9c at the beginning of the mainloop.
+// 0x2d [8] LFSR/crypto variable
+// 0x35 [7] effective crypto variable
+// 0x3f [1] index into cipherblock for next byte to xor with, 0x2c..0x34
+// 0x7f41 [8] = cryptovariable/state
+// 0x72d7 [15] crypto key - keyed in via keyboard
+
 static const uint8_t SBOX[128] = {0xF4, 0xAF, 0x8A, 0xD1, 0x3B, 0x02, 0xE8, 0x20,
                                   0xCD, 0x65, 0x96, 0x1C, 0x47, 0xB3, 0x79, 0x5E,
                                   0x18, 0x8B, 0xE3, 0xAE, 0x7D, 0x4A, 0x94, 0xDF,
@@ -23,6 +32,28 @@ static const uint8_t SBOX[128] = {0xF4, 0xAF, 0x8A, 0xD1, 0x3B, 0x02, 0xE8, 0x20
 
 #define BITv(B,n) ((B >> n) & 1)
 #define BYTE(B7,B6,B5,B4,B3,B2,B1,B0) ((B7 << 7) | (B6 << 6) | (B5 << 5) | (B4 << 4) | (B3 << 3) | (B2 << 2) | (B1 << 1) | B0)
+
+#ifdef DO_TRACE
+#define TRACE(pc) if(trace) {                                        \
+  printf("PC: %04x ", pc);                                           \
+  for(int iter=0;iter<8;iter++) {                                    \
+    if(iter>0 && iter%4==0)                                          \
+      printf(" ");                                                   \
+    printf("%02x", ctx->state[iter]); }                              \
+  printf(" ");                                                       \
+  for(int iter=0;iter<8;iter++) {                                    \
+    if(iter>0 && iter%4==0)                                          \
+      printf(" ");                                                   \
+    printf("%02x", ctx->cipherblock[iter]); }                        \
+  printf(" ");                                                       \
+  for(int iter=0;iter<7;iter++) {                                    \
+    if(iter>0 && iter%4==0)                                          \
+      printf(" ");                                                   \
+    printf("%02x", ctx->ctrlvar[iter]); }                            \
+  printf("\n");}
+#else
+#define TRACE(pc) ;
+#endif // DO_TRACE
 
 static uint8_t assign_bit(const uint8_t dst, const int bit, const int pos) {
   return (dst & ~(1U << pos)) | (bit << pos);
@@ -213,7 +244,7 @@ void sbt_core(uint8_t state[8], uint8_t msgkey[7], uint8_t cipherblock[8]) { // 
   }
 }
 
-static uint8_t crypt_byte(sbt_ctx *ctx, uint8_t res) { // 1cf5
+uint8_t sbt_crypt_byte(sbt_ctx *ctx, uint8_t res) { // 1cf5
   // entry point
   // called from: 1b77 1bea 2368 247a 261b 2731
   //printf("\t%02x ^ %02x(%d) = %02x\n", res, cipherblock[cipherblock_idx], cipherblock_idx, res ^ cipherblock[/*r1*/cipherblock_idx]);
@@ -227,7 +258,7 @@ static uint8_t crypt_byte(sbt_ctx *ctx, uint8_t res) { // 1cf5
 }
 
 static void sbt_init(sbt_ctx *ctx, const uint8_t *nonce, const uint8_t *key) {
-  // only called from set_key() and set_key()
+  // only called from sbt_set_key()
   // preliminary fill = key[:8] ^ intmem[0x2d:0x30]
   //for(i=0x2d;i<0x35;i++, ptr++) {
   for(int i=0;i<8;i++) {
@@ -240,14 +271,14 @@ static void sbt_init(sbt_ctx *ctx, const uint8_t *nonce, const uint8_t *key) {
 
   // preliminary control (56 bits) = key[8:]
   memcpy(ctx->ctrlvar, key+8, 7); // 1c9f
-  //TRACE(0x1ca2);
+  TRACE(0x1ca2);
 
   // preserve preliminary fill
   memcpy(ctx->state, ctx->cipherblock, 8); // 1cab
-  //TRACE(0x1cae);
+  TRACE(0x1cae);
 
   sbt_core(ctx->state, ctx->ctrlvar, ctx->cipherblock);
-  //TRACE(0x1cb1);
+  TRACE(0x1cb1);
 
   // hard coded fixed fill at 0x2c5c
   uint8_t fixed_fill[8] = { 0xf5, 0xc0, 0x7a, 0x10, 0x8a, 0xaf, 0x17, 0xcf };
@@ -256,24 +287,24 @@ static void sbt_init(sbt_ctx *ctx, const uint8_t *nonce, const uint8_t *key) {
   memcpy(ctx->ctrlvar, ctx->cipherblock, 7);
   // initial fill becomes fixed_fill
   memcpy(ctx->cipherblock, fixed_fill, 8); // 1cbf, 1cc4
-  //TRACE(0x1cc2);
+  TRACE(0x1cc2);
 
   // 0x7f41 also becomes fixed fill
   memcpy(ctx->state, ctx->cipherblock, 8);
-  //TRACE(0x1cd1)
+  TRACE(0x1cd1)
 
   //dump(ctx->ctrlvar, sizeof(ctx->ctrlvar), "cv: ");
   sbt_core(ctx->state, ctx->ctrlvar, ctx->cipherblock);
   //dump(ctx->cipherblock, sizeof(ctx->cipherblock), "cb: ");
-  //TRACE(0x1cd4);
+  TRACE(0x1cd4);
 
   //memcpy(INTMEM + 0x25, nonce,3);
   ctx->cipherblock_idx=0;
   memcpy(ctx->state + 5, nonce, 3);
-  //TRACE(0x1cf4)
+  TRACE(0x1cf4)
 }
 
-static void set_key(sbt_ctx *ctx, uint8_t *nonce, const uint8_t *key) { // 1c6f
+void sbt_set_key(sbt_ctx *ctx, uint8_t *nonce, const uint8_t *key) { // 1c6f
   // entry point
   // called from 1b42, 1bc3, 2362, 25d6
   // input is dptr, flag is passed in the carry flag of the psw
@@ -301,7 +332,7 @@ void sbt_decrypt(uint8_t *ct, const uint8_t *key) {
     }
   } while(ct[dptr]!=0xfe);
 
-  set_key(&ctx, ct, key);
+  sbt_set_key(&ctx, ct, key);
 
   dptr = 6; // skip first block which is a nonce
   // see scramble.py for how the bits of *dptr and *intmem[4a..4c] are processed before output
@@ -352,7 +383,7 @@ void sbt_decrypt(uint8_t *ct, const uint8_t *key) {
       CY=tmp&1;
       tmp = (tbit << 7) | (tmp >> 1);
       //printf("%d, ", tmp & 0x3f);
-      tmp = crypt_byte(&ctx, tmp);
+      tmp = sbt_crypt_byte(&ctx, tmp);
 
       tmp &= 0x3f; // 1b7a
       printf("%c", (tmp<32)?(0x40|tmp):tmp);
@@ -395,10 +426,10 @@ void sbt_encrypt(const uint8_t *plaintext, const uint8_t *key, const uint8_t pre
   }
   //printf(" "); //putc_maybe_print(' ',skip_print);
   output[optr++]=' ';
-  set_key(&ctx, nonce,key);
+  sbt_set_key(&ctx, nonce,key);
   //dump(ctx.cipherblock, 8, "cb0");
 
-  //copy result of set_key to 0x72d2
+  //copy result of sbt_set_key to 0x72d2
   memcpy(nonce, ctx.cipherblock, 5); //1bc6..1bcf
 
   uint8_t tbit, CY;
@@ -413,7 +444,7 @@ void sbt_encrypt(const uint8_t *plaintext, const uint8_t *key, const uint8_t pre
       } else {
         dptr++;
       }
-      tmp = crypt_byte(&ctx,tmp);
+      tmp = sbt_crypt_byte(&ctx,tmp);
       buf[r0] = tmp;
     }
     // scramble output for transmission
