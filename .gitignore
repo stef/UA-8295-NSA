@@ -9,5 +9,6 @@ analysis/emu-1b45
 analysis/lfsr
 analysis/nonces
 analysis/raw
-analysis/sbt-unscramble
+analysis/unscramble
 analysis/sbt
+~index.bak
