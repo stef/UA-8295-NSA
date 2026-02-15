@@ -1,45 +1,8 @@
-// run with gcc -Wall -g -o sbt sbt.c && ./sbt
+// run with gcc -Wall -g -o unscramble unscramble.c && ./unscramble
 #include <stdint.h>
 #include <string.h>
 #include <stdio.h>
 #include <stdarg.h>
-
-typedef uint8_t bool;
-
-#define TRACE(pc) if(trace) {                                        \
-  printf("PC: %04x ", pc);                                           \
-  printf("                                                        ");\
-  for(int iter=0;iter<8;iter++) {                                    \
-    if(iter>0 && iter%4==0)                                          \
-      printf(" ");                                                   \
-    printf("%02x", INTMEM[0x25+iter]); }                             \
-  printf(" ");                                                       \
-  for(int iter=0;iter<8;iter++) {                                    \
-    if(iter>0 && iter%4==0)                                          \
-      printf(" ");                                                   \
-    printf("%02x", cipherblock[iter]); }                             \
-  printf(" ");                                                       \
-  for(int iter=0;iter<7;iter++) {                                    \
-    if(iter>0 && iter%4==0)                                          \
-      printf(" ");                                                   \
-    printf("%02x", ctrlvar[iter]); }                                 \
-  printf("\n");}
-// comment this if you want tracing
-#undef TRACE
-#define TRACE(pc) ;
-
-#define BIT(B,n) ((INTMEM[B] >> n) & 1)
-#define BITv(B,n) ((B >> n) & 1)
-#define BYTE(B7,B6,B5,B4,B3,B2,B1,B0) ((B7 << 7) | (B6 << 6) | (B5 << 5) | (B4 << 4) | (B3 << 3) | (B2 << 2) | (B1 << 1) | B0)
-
-static uint8_t assign_bit(const uint8_t dst, const int bit, const int pos) {
-  return (dst & ~(1U << pos)) | (bit << pos);
-}
-
-static uint8_t rrc(const uint8_t val, const uint8_t cf_in, uint8_t *cf_out) {
-  *cf_out = val & 1;
-  return (cf_in << 7) | (val >> 1);
-}
 
 void dump(const uint8_t *p, const size_t len, const char* msg, ...) {
   va_list args;
