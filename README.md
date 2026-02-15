@@ -14,6 +14,8 @@ The firmware that this reverse-engineering was based on were kindly published
 by the fine people of the https://www.cryptomuseum.com/ as were all kind of
 manuals and [https://www.cryptomuseum.com/crypto/philips/ua8295/sbt.htm](preliminary analysis of the backdoored algorithm).
 
+This code is available on radicle: rad:z46AkAERuXAzqZcDRKvE7byRbkga1
+
 ## Contents
 
  - `writeup.org` and `writeup.pdf`: an analysis of the algorithm and the
