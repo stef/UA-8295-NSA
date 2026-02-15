@@ -1,0 +1,566 @@
+* diff between original and backdoored
+
+#+BEGIN_EXAMPLE
+radiff2 des-variant/ROM.bin ROM.BIN                                                                                                                                                            ──(Tue,Jun14)─┘
+0x00000242 ab => 12 0x00000242
+0x00001b44 67 => 6f 0x00001b44
+0x00001b79 b1 => f5 0x00001b79
+0x00001bc5 67 => 6f 0x00001bc5
+0x00001bec b1 => f5 0x00001bec
+0x00001c5d c3e4f52df52ef52f800be0a3 => 747fc0e07441c0e0c3e4f52d 0x00001c5d
+0x00001c6a 2de0a3f52ee0f52f5005902c4d80039072d7792de493b93000500167f7a309b935f27935e493f7a309b93cf8121cc0902c5c792d7835e493c7f6a30908b83cf6121cc0753f2d22a93f67053fb93406121cc0753f2d22c0e0c082c083852d25852e26852f2785302885312985322a85332b85342ca26113a25913a25113a24913a24113a23913a23113a22913f531a26313a25b13a25313a24b13a24313a23b13a23313a22b13f532a26513a25d13a25513a24d13a24513a23d13a2
+187     => 2ef52f800fc083c082e0a3f52de0a3f52ee0f52f5005902c4d80039072d7792de493b93000500167f7a309b935f27935e493f7a309b93cf8907f41782de6f0a308b835f9121d04902c5c792d7835e493c7f6a30908b83cf6e493f7907f41782de6f0a308b835f9121d04d082d083e0f525a3e0f526a3e0f527907f46e525f0a3e526f0a3e527f0753f2d22a93f67053fb93406121d04753f2d22c0e0c082c083c000907f41782d800dc0e0c082c083c000907f447830e0f6a308b8 0x00001c6a
+
+one byte (0x35) same
+
+0x00001d26 13a22d13f533a26713a25f13a25713a24f13a24713a23f13a23713a22f13f534a26013a25813a25013a24813a24013a23813a23013a22813f52d
+58      => f97808e52e653213e52d6531137934c719b92cfbd8ed907f41782de6f0a308b835f9852d25852e26852f2785302885312985322a85332b85342c 0x00001d26
+0x00001d61 62 => 32 0x00001d61
+0x00001d64 5a => 45 0x00001d64
+0x00001d67 52 => 67 0x00001d67
+0x00001d6a 4a => 56 0x00001d6a
+0x00001d6d 42 => 2e 0x00001d6d
+0x00001d70 3a => 4f 0x00001d70
+0x00001d73 32 => 5c 0x00001d73
+0x00001d76 2a => 3d 0x00001d76
+0x00001d79 2e => 31 0x00001d79
+0x00001d7b 64 => 2a 0x00001d7b
+0x00001d7e 5c => 64 0x00001d7e
+0x00001d81 54 => 3e 0x00001d81
+0x00001d84 4c => 37 0x00001d84
+0x00001d87 44 => 52 0x00001d87
+0x00001d8a 3c => 46 0x00001d8a
+0x00001d8d 34 => 4a 0x00001d8d
+0x00001d90 2c => 5d 0x00001d90
+0x00001d93 2f => 32 0x00001d93
+0x00001d95 66 => 39 0x00001d95
+0x00001d98 5e => 28 0x00001d98
+0x00001d9b 56 => 59 0x00001d9b
+0x00001da1 46 => 44 0x00001da1
+0x00001da4 3e => 34 0x00001da4
+0x00001da7 36 => 62 0x00001da7
+0x00001daa 2e => 50 0x00001daa
+0x00001dad 307910e92403837012803d00010101010101000101010101010000e538a2e4e53b13f53be53a
+38      => 33a25313a24813a23f13a24713a26013a23113a22c13a25e13f534a23b13a25713a25813a22d 0x00001dad
+0x00001dd4 f53ae53913f539e53813f538e53713f537e536
+19      => a26613a24113a23513a24c13f52da23813a254 0x00001dd4
+0x00001de8 f536e53513f535e53892e3f538e538
+15      => a24d13a25b13a23013a26113a22f13 0x00001de8
+0x00001df8 e4e53b13f53be53a13f53ae53913f539e538
+18      => 4213f52ea24913a25a13a23c13a22b13a251 0x00001df8
+0x00001e0b f538e53713f537e53613f536e53513f535e53892e3f538e535
+25      => a23313a24313a26513f52fa26313a23a13a25f13a23613a24b 0x00001e0b
+0x00001e25 922c => a229 0x00001e25
+0x00001e28 9245 => a240 0x00001e28
+0x00001e2b 9230 => a255 0x00001e2b
+0x00001e2e 923b13922d13923313924113923de5361313923513922a13923a13924413
+30      => f530780875259c752602302f037526057935e538a2e4923fa23fe713f709 0x00001e2e
+0x00001e4d 28139232139240e537139229131392391392431392341313923813922be5381313923c13924213923113926413925013924a139265e53913925413925c1313926313924b1313925a13
+73      => 3fb93cf5e538a23f92e3f538d526e2e52523f525907f417927e0f7c526f0a309b92df6e0c526f0a3e0c526f0907f41e526f085272c85282be52a85292af529a925e53ba2e09240a2e2 0x00001e4d
+0x00001e97 51e53a13924813 => 34a2e39242a2e5 0x00001e97
+0x00001e9f 611313 => 36a2e6 0x00001e9f
+0x00001ea3 5813925313 => 44e53aa2e0 0x00001ea3
+0x00001ea9 6013924c139255e53b13925913926213925213
+19      => 28a2e19246a2e3922aa2e49238a2e6922ca2e7 0x00001ea9
+0x00001ebd 4913925d1313924d13 => 3ae539a2e1922ea2e2 0x00001ebd
+0x00001ec7 5b9020c2e53033e52d336525543f93540ff525e52e13e52d1313136526543f9354f04225902102e52d33
+42      => 3ca2e5923ee538a2e09230a2e39232a2e49241a2e69235a2e79243e537a2e19237a2e29245a2e49229a2 0x00001ec7
+0x00001ef2 2e336527543f93540ff526e52f13e52e1313136528543f9354f04226902142e52e33e52f336529543f93540ff527
+46      => 9247a2e7922be536a2e09239a2e2922da2e3923ba2e5922fa2e6923de535a2e1923fa2e49231a2e79233e5256229 0x00001ef2
+0x00001f21 3013e52f131313652a543f9354f04227902182e52f33e53033652b543f93540ff528e52d13e530
+39      => 26622ae527622be528622c8925752800752629a9268729e4a24f92e1a24e92e0b4003fe528245a 0x00001f21
+0x00001f49 1313652c543f9354f04228a23713a22e13a23b13a23c13a24413a23313a24313a238136531c52df531a22813a23613a23e13a24113a22c13a23913a24613a231136532c52ef532a22913a22f13a23f13a23513a24713a24213a22a13a230136533c52ff533a23a13a23413a24513a22d13a23d13a23213a22b13a240136534c530f53419e96003021db0852d25852e26852f2785302885312985322a85332b85342ca24f13a22f13a25713a23713a25f13a23f13a26713a24713f52da24e13a22e13a25613a23613a25e13a23e13a26613a24613f52ea24d13a22d13a25513a23513a25d13a23d13a26513a24513f52fa24c13a22c13a25413a23413a25c13a23c13a26413a24413f530a24b13a22b13a25313a23313a25b13a23b13a26313a24313f531a24a13a22a13a25213a23213a25a13a23a13a26213a24213f532a24913a22913a25113a23113a25913a23913a26113a24113f533a24813a22813a25013a23013
+356     => f9e74001c4540ff527540c600ae527c39404f527022052e5286408245a13f9e74001c4540ff954032527f527e9030325275403440cf527022052b40147e528245a13f9e74001c4540ff5275403600ae527c39401f527022052e5270303f527e5286402245a13f9e74001c4540ff954032527f527e903032527540323234403f527022052b40243e528245a13f9e74001c4540ff527540cb40c27e5275403f527e5286404245a13f9e74001c4540ff954032527f527e9030325275403f527022052e5272404f527022052e528245a13f9e74001c4540ff5275403b4032ae527540c0303f527e5286401245a13f9e74001c4540ff954032527f527e90303252754032323f52780020527e528245a13f9e74008540ff7e527c4800554f0f7e52747f70528e52854036009e5292323f529021f380526a926b92d028003021f36e52dc532c52ec52fc534c533c531c530f52de535a2e09231a2e39233a2e69235e538a2e29234 0x00001f49
+0x000020ae 5813a23813 => e59237e539 0x000020ae
+0x000020b4 6013a24013f534d083d082d0e022f7029caf645b3a9c1be74639cdb4a04a8278e513df2609c578d1b36e218d5ef0c0bf35daf7c269052e51
+56      => e49230a2e79232e53ba2e19236e526792d13c75001c4c709b935f6902102792de7540f93540fc7c4540f9354f047f70974102582f582e435 0x000020b4
+0x000020ed ec1b28dc76bf13066d44f99aa0e2845d37784ea19be55b88fd0631ddaa799213c49fec2417b0664b886cdf3245c709ae735ab0f12ebbc824926c56833dd00b4aa706b17f441ef5e12ff2895deaa96037dcc51e9873349201ef9e457b8652f8cc236d3ea7d08374ba
+104    =>  f583b935e2d8028003021e35d000d083d082d0e022f4af8ad13b02e820cd65961c47b3795e188be3ae7d4a94df6930bc56f50721c2bd729c59ae17f36124c840dfe68a350b274d56c891b37084f5efd2ae3a1c0b69479f805c0a68a1ebb92d75f31e32d6c4b3aeed 0x000020ed
+0x00002156 451be0bcf8ad2f5a16c1d967572d6ad6e2980c652443bf809bf4c11afdc1807f3ea7d902433e75e9a85b16bc
+44      => 91d438266ac0fb75825f4c175927164ddbef049cf0b862ce3aa17385185d476ec5a09bfa32e38c01df7429b6 0x00002156
+0x000021c1 d3 => 82 0x000021c1
+0x00002364 67 => 6f 0x00002364
+0x0000236a b1 => f5 0x0000236a
+0x0000247c b1 => f5 0x0000247c
+0x000025b5 1cc0 => 1d13 0x000025b5
+0x000025d8 67 => 6f 0x000025d8
+0x0000261d b1 => f5 0x0000261d
+0x00002733 b1 => f5 0x00002733
+
+#+END_EXAMPLE
+
+one value at 0x242 changed from 0xAB to 0x12
+
+this is in this function:
+
+#+begin_SRC c
+char FUN_CODE_0241(char *param_1,char param_2) {
+  char cVar1 = 0x12;
+  if ((char)((ushort)param_1 >> 8) == 0x40) {
+    return 0x40;
+  }
+  do {
+    cVar1 += *param_1++;
+  } while (param_2 != (char)((ushort)param_1 >> 8));
+  return cVar1 + -1;
+}
+#+END_SRC
+
+this looks like a checksum function? the one that returns the same
+output for both firmwares?
+
+the blob that changed is between 1c5d - 2181
+
+there is one changed byte at 21c1 which is at the end of an unknown
+section. quite outside of the main blob.
+
+all other diffs are calls inside the main blob, which makes sense,
+that in the des version functions were starting at different
+addresses. targets of these calls are:
+ - 5 times: 1c6f (parametric entry)
+ - 7 times: 1cf5 (crypt_byte)
+ - once 1d13     (sbt_short)
+
+calls to 1c6f always are followed by calls to 1cf5, however there is
+two calls to 1cf5 where no preceeding 1c6f call is nearby.
+
+1c5d    set_key() calls prepare(0x7f41, 0) called from .1aad.
+        is used for calculating the 4 char key ID (15xA == JJDI)
+        zeroes 0x2d-0x2f - which seems to be the "nonce"
+        pushes 0x7f41 to the stack before joining with parametric_entry
+1c6f    parametric_entry(input, flag) calls prepare(input, flag); called from 1b42 1bc3 2362      25d6
+        depending on the flag, it either selects a 15 char password
+        from 0x72d7, or a fixed one from 0x2c4d ("2V58RGKLXN49TKD")
+1cf5    crypt_byte called from                                        1b77 1bea 2368 247a 261b 2731
+
+1c7e    prepare() does some magic, calls sbt_full() 2x
+1d04    sbt_full called from prepare 2x and from crypt_byte
+1d13    sbt_short called from 25b4
+
+in same fn: p_e  xmsf xmsf
+1aed        1b42 1b77        called from a switch(acc) case 0x1f !!! decrypt !!!
+1ba5        1bc3 1bea        called from a switch(acc) case 0x9f (assume 0x80 is shift key?) !!! encrypt !!!
+22f0        2362 2368 247a   (not called from anywhere?)
+259c        25d6 261b        (called from two locs, one is the fn below)
+267e             2731(calls fn containing prev line before)
+
+* decompiled
+
+by hand and verified
+
+1aed - 2182
+
+2362 - 2563
+259c - 2641
+279f - 27d4
+2807 - 2862
+2beb - 2c1e
+
+* fn at 1cf5
+
+original assembly:
+#+begin_src asm
+ **************************************************************
+ *                                                            *
+ *  FUNCTION                                                  *
+ **************************************************************
+undefined __stdcall FUN_CODE_1cf5(byte param_1)
+undefined         ACC:1          <RETURN>
+byte              ACC:1          param_1
+FUN_CODE_1cf5                                   XREF[6]:     CODE:1b77(c), CODE:1bea(c),
+                                                             CODE:2368(c), CODE:247a(c),
+                                                             FUN_CODE_259c:261b(c),
+                                                             FUN_CODE_2677:2731(c)
+CODE:1cf5 a9 3f           MOV        R1,DAT_INTMEM_3f                                 = ??
+CODE:1cf7 67              XRL        A,@R1
+CODE:1cf8 05 3f           INC        DAT_INTMEM_3f                                    = ??
+CODE:1cfa b9 34 06        CJNE       R1,#0x34,LAB_CODE_1d03
+CODE:1cfd 12 1d 04        LCALL      FUN_CODE_1d04                                    undefined FUN_CODE_1d04(undefine
+LAB_CODE_1d03                                   XREF[1]:     CODE:1cfa(j)
+CODE:1d03 22              RET
+#+end_src
+
+My interpretation:
+#+begin_src c
+byte INTMEM[256];
+
+byte xor_maybe_1d04(byte res) {
+   byte r1 = INTMEM[0x3f];
+   res ^= INTMEM[r1];
+   INTMEM[0x3f]++;
+   if(r1 == 0x34) {
+      fn_1d04(res);
+      INTMEM[0x3f]=0x2d;
+   }
+   return res;
+}
+#+end_src
+Interestingly ghidra decompiles this differently
+#+begin_src c
+void FUN_CODE_1cf5(byte param_1) {
+  byte bVar1;
+  byte *pbVar2;
+
+  pbVar2 = DAT_INTMEM_3f;
+  bVar1 = *DAT_INTMEM_3f;
+  DAT_INTMEM_3f = DAT_INTMEM_3f + 1;
+  if (pbVar2 == &DAT_INTMEM_34) {
+    FUN_CODE_1d04(param_1 ^ bVar1);
+    DAT_INTMEM_3f = &DAT_INTMEM_2d;
+  }
+  return;
+}
+#+end_src
+* fn at 2cd1
+
+looks like some kind of virtual machine?
+the opcodes seem to have the following structure
+  0x80 is end of "program"
+  if top bit is set, then there is no "param", and bottom nibble contains the offset in the jmptbl
+  if not, copy 4 byte param from 0x7fxx (where xx is derived from low 4 bits of opcode) to intmem 0x2e
+  top for bits in opcode is the address in the jumptable for the op
+
+  0x2a seems to be the 32bit Accumulator,
+  0x2e the 32bit B register.
+  0x25 seems to be treated like a flag register, where
+     .0 is the sign bit
+     .1 is for zero (Z)
+     .2 is for signed overflow(OV)
+  0x32-33 seems to be the IP/PC
+
+void fn2cd1(uint16_t sp) {
+   *((uint16*) INTMEM + 32) = *((uint16_t*) (INTMEM + sp));
+   uint16_t ptr = sp;
+   uint8_t tmp = PROGMEM[ptr++];
+   *((uint16*) INTMEM + 32) = ptr;
+   if(tmp & 0x80) {
+      tmp &= 7f; // clear top bit since it was a JBC opcode
+      // continue at 2d02
+      if(tmp == 0) return; // to one byte after call to this fn
+                           // all this does if after the call is 0x80
+                           // is to set INTMEM[32] to the address of the 0x80
+      tmp >>= (tmp >> 1) | (tmp << 7);
+   } else {
+      uint8_t tmp1 = tmp & 0xf;
+      tmp1 = (tmp1 >> 2) | (tmp1 << 6);
+      ptr = (0x7f << 8) | tmp1;
+      memcpy(INTMEM + 0x2e; EXTMEM + ptr; 4);
+
+      tmp = (tmp << 4) | (tmp >> 4);
+      tmp = ((tmp >> 1) | (tmp << 7)) & 0x1e;
+   }
+
+   tmp1 = tmp + 0xa;
+   // push  0x2cd5; the start of this function - the pop into intmem+32
+   // push table[tmp1]   \ might be -1 and 0 the next.
+   // push table[tmp1+1] /
+}
+
+the vm sub op at 2dc8 essentially executes
+    a = ((a*b) >> 16) & 0xffffffff;
+    where a and b are 32bit, the result of the multiplication is 64,
+    and thus the result is the middle 32 bits of the multiplication.
+
+* printing strings
+
+lcall puts_and_jump()
+string terminated by 0x80 bit
+then jumps to location after end of string
+12 05 3e is the prefix (call to puts_and_jmp) to each string
+
+asm code looks like this: 'call print; ds "string\0";' print() pops the return address for the string, prints it, then jumps to the address after the string. ghidra: "Flow Override: CALL_RETURN (CALL_TERMINATOR)" - any idea how to fix the flow?
+
+* deleted message
+
+0x23 xx 0xfe 0xff
+xx possibly message id 1-9
+
+if xx == 0 then clear message is
+
+0xfe 0xff
+
+at wherever (BANK3_R2 << 8 | BANK3_R3) points (INTMEM[0x19:0x1a])
+
+* test vectors
+
+(truncated) HELLO WORLD -> BAMLK GAFFJ EDBCP
+setting the Nonce to BAMLK and encrypting "HELLO WORLD" gives this
+                           BAMLK GAFFJ EOBCP EEIMP CDAFP
+
+NAVEL PLUIS
+(truncated) HCAMM MBKJO DGCNC
+(truncated) EGLLA IKMHG PHHJL
+LEEIC BITKY DBCFE DPKLB ECILE
+JDMNJ REJHP CPBLO JPJDD BEDNG
+
+* key strength
+ - the key entered on the console is 15 chars long,
+ - and each char can be one of 39 values (a-z0-9.,- )
+ - total key entropy: log(39**15,2) = 79.28103328293373
+
+* output
+
+ - one iteration of the sbt is an 8 byte cipherstream
+ - of which the top 2 bits of each byte are discarded during the
+   XORing over the plaintext
+ - each 8 chars of plaintext are thus xored with 48bit of keystream
+ - the first 5 bytes of the keystream are leaked via the nonce, see
+   next section
+
+* nonces?
+
+only the first 3 letters are used as nonce, the last two are not used
+for anything.. and only the bottom nibble of the bytes are used for
+the "nonce"
+
+12 bit nonce - birthday collision 50% at 64 messages
+
+the nonces are sampled from the timer, which if no interrupt happens
+means that each value is increased by 11 - also these 5 bytes are
+xored with the first 5 bytes of the previous encryptions first
+cipherblock - and thus can potentially leak those - but!
+ - only the bottom 4 bits of the cipherblock for each byte is leaked
+ - this was already like this in the non-backdoored version. - was it really?
+
+example nonces - generated by a real device:
+
+BAMLK
+HCAMM
+EGLLA
+LEEIC
+JDMNJ
+
+see this from the reimplementation:
+#+BEGIN_SRC c
+  uint8_t nonce[5];
+  uint16_t dptr = 0;
+
+  for(int i = 5; i>0; i--, dptr++) {
+    tmp = i*11; //TL0;
+    tmp = (nonce[dptr] ^ tmp) & 0xf;
+#+END_SRC
+here we xor with the previous cipherblock 5 bytes...
+#+BEGIN_SRC c
+    tmp = tmp + 1;
+    nonce[dptr] = tmp;
+    //printf("%c", 0x40|tmp); //putc_maybe_print(tmp,skip_print);
+    output[optr++]=0x40|tmp;
+  }
+  //printf(" "); //putc_maybe_print(' ',skip_print);
+  output[optr++]=' ';
+  parametric_entry(nonce,key);
+#+END_SRC
+here we initialize the state and generate the 1st cipherblock
+#+BEGIN_SRC c
+  //copy result of parametric_entry to 0x72d2
+  memcpy(nonce, cipherblock, 5); //1bc6..1bcf
+#+END_SRC
+in the last line we copy the cipherblock 5 bytes to the nonce, which
+will be used in line 6 of the example
+
+trying to figure out from the testvector nonces if TL0 actually always
+increases by 11, but it seems to be rather 15
+
+#+BEGIN_SRC c
+  uint8_t key[15]="\x01\x01\x01\x01\x01\x01\x01\x01\x01\x01\x01\x01\x01\x01\x01";
+
+  uint8_t nonce[5][5]={{2, 1, 13, 12, 11},  // BAMLK
+                       {8, 3, 1, 13, 13},   // HCAMM
+                       {5, 7, 12, 12, 1},   // EGLLA
+                       {12, 5, 5, 9, 3},    // LEEIC
+                       {10, 4, 13, 14, 10}};// JDMNJ
+  for(int n = 0; n<4;n++) {
+    parametric_entry(nonce[n],key);
+    for(int i=0;i<5;i++) {
+      fprintf(stderr, "%02x ", ((nonce[n+1][i]-1) ^ crypt_byte(0)) & 0xf);
+    }
+    fprintf(stderr,"\n");
+  }
+#+END_SRC
+
+
+* 1aed - decrypt
+
+checks if what ever intmem[42:43] points to at is
+5 letter codes seperated by spaces and terminated by \xfe.
+if so, uses the first 5 letter block with
+parametric_entry() and then does something weird with each
+remaining letter block with bitwise manipulations together
+with intmem[0x4a:0x4c] and calls crypt byte on the result 
+of the manipulation.
+
+#+BEGIN_SRC c
+  uint8_t r6, tmp, r2, r3;
+  uint8_t tbit, CY;
+  uint16_t dptr = INTMEM[42:43];
+  uint8_t tmp;
+  do {
+    for(int i=6;i>0;i--) {
+      tmp = EXTMEM[dptr];
+      if(tmp == 0xfe) continue;
+      dptr++;
+      if((i==1 && tmp & 0x80) || tmp!=' ') {
+        INTMEM[44:45] = dptr;
+        printf("ERROR IN TEXT, PRESS LEFT ARROW!");
+        return;
+      }
+    }
+    if(EXTMEM[dptr]!=0xfe) continue;
+    parametric_entry(INTMEM[42:43],0);
+    r6=0;
+    dptr = INTMEM[42:43] + 6;
+    do {
+      uint8_t r0 = 0x4a;
+      for(uint8_t r2 = 5; r2>0; r2--) {
+        tmp = EXTMEM[dptr];        // 1b58
+        CY=tmp<0xfe;               // set carry due to CJNE at 1b59
+        if(tmp!=0xfe) dptr++;
+        tmp--; // 1b5f dec a
+        tmp = (tmp << 4) | (tmp >> 4); // 1b60 swap a
+        for(r3 = 4;r3>0;r3--) {
+          // 1b61 rlc a
+          tbit=CY;
+          CY=tmp & 0x80;
+          tmp=(tmp<<1) | tbit;
+          // 1b62 xchg A, INTMEM[r0]
+          uint8_t tmp1 = tmp;
+          tmp=INTMEM[r0];
+          INTMEM[r0]=tmp1;
+          // 1b63 rrc a
+          tbit = CY;
+          CY = tmp & 1;
+          tmp = tbit | (tmp >> 1);
+          // 1b64 xchg a, intmem[r0]
+          tmp1 = tmp;
+          tmp=INTMEM[r0];
+          INTMEM[r0]=tmp1;
+          r0++;
+          CY=r0<0x4d;
+          if(r0==0x4d) r0=0x4a;
+        }
+      }
+      for(r0 = 0x4a;r0!=0x4d;r0++) {
+        tmp = INTMEM[r0]; // 1b71
+        CY=r0<0x4c;
+        if(r0==0x4c) {
+          // 1b75 rrc a
+          tbit=CY
+          CY=tmp&1;
+          tmp = (tbit << 7) | (tmp >> 1);
+        }
+
+        // 1b76 rrc a
+        tbit=CY
+        CY=tmp&1;
+        tmp = (tbit << 7) | (tmp >> 1);
+
+        tmp = crypt_byte(tmp);
+
+        tmp &= 0x3f; // 1b7a
+        putc(tmp); // really putc_maybe_print()
+      }
+    }
+    r6++;
+    if(((r6 & 3)==0) && (r5!=0)) get_keypress(); // r5 == skip_print
+
+    // 1b91..
+   } while (EXTMEM[dptr++]!=0xfe && EXTMEM[dptr]!=' ' && EXTMEM[dptr]!=0xfe);
+  if(r5!=0) {
+    print_crlf();
+  }
+  return
+#+END_SRC
+
+** what is the sketchy part doing?
+
+see also sketchy.py
+
+tmp        CY  0x4a       0x4b       0x4c
+abcd efgh   1  ABCD EFGH  0123 4567  qrst uvwx
+efgh abcd   1  ABCD EFGH  0123 4567  qrst uvwx                   // swap a
+fgha bcd1   e  ABCD EFGH  0123 4567  qrst uvwx                   // rlc a
+ABCD EFGH   e  fgha bcd1  0123 4567  qrst uvwx                   // XCHG a, @r0
+eABC DEFG   H  fgha bcd1  0123 4567  qrst uvwx                   // rrc a
+fgha bcd1   H  eABC DEFG  0123 4567  qrst uvwx                   // xchg a, @r0++
+                                                                 // loop
+ghab cd1H   f  eABC DEFG  0123 4567  qrst uvwx                   // rlc a
+0123 4567   f  eABC DEFG  ghab cd1H  qrst uvwx                   // xchg a,@rc0
+f012 3456   7  eABC DEFG  ghab cd1H  qrst uvwx                   // rrc a
+ghab cd1H   7  eABC DEFG  f012 3456  qrst uvwx                   // xchg a,@r0++
+                                                                 // loop
+habc d1H7   g  eABC DEFG  f012 3456  qrst uvwx                   // rlc a
+qrst uvwx   g  eABC DEFG  f012 3456  habc d1H7                   // xchg a,@r0
+gqrs tuvw   x  eABC DEFG  f012 3456  habc d1H7                   // rrc a
+habc d1H7   x  eABC DEFG  f012 3456  gqrs tuvw                   // xchg a,@r0++
+                                                                 // loop, r0=0x4a
+abcd 1H7x   h  eABC DEFG  f012 3456  gqrs tuvw                   // rlc a
+eABC DEFG   h  abcd 1H7x  f012 3456  gqrs tuvw                   // xchg a,@r0
+heAB CDEF   G  abcd 1H7x  f012 3456  gqrs tuvw                   // rrc a
+abcd 1H7x   G  heAB CDEF  f012 3456  gqrs tuvw                   // xchg a,@r0++
+
+* addresses in external ram
+
+e0..ff used in putc
+
+6000
+
+6800
+ 6802,04 both are uint16_t
+
+7000
+7100
+7145 RW
+7155 =55
+
+72c9,a
+
+72d7 contains the 15 char password used at least for the key id calculation
+
+72f9
+730e
+
+730a,d possibly keyboard related?
+
+8400 - used in int1 handler
+8402
+8404-7
+840a
+840e
+8410-19 (ff95ff8f8f8f2525)
+
+* emulators
+there is two emulators:
+ - mcu.py
+ - emu8051-cli
+both seem to have bugs, apparently SUBB is confusing to implement correctly
+emu-0x3102.py uses mcu, ./emu8051-3102.py uses the binary emulators
+run both, and diff the output. after SUBB the OV flag differs in both outputs
+
+
+* ctrlvar changes over 8 rounds
+
+1 ['abcdefgh', 'ijklmnop', 'qrstuvwx', 'yzAB CDEF', 'GHIJKLMN', 'OPQRSTUV', 'WXYZ0123']
+0 ['xyzABabc', 'defghijk', 'lmnopqrs', 'tuvw Z012', '3CDEFGHI', 'JKLMNOPQ', 'RSTUVWXY']
+0 ['vwxyzABa', 'bcdefghi', 'jklmnopq', 'rstu XYZ0', '123CDEFG', 'HIJKLMNO', 'PQRSTUVW']
+1 ['tuvwxyzA', 'Babcdefg', 'hijklmno', 'pqrs VWXY', 'Z0123CDE', 'FGHIJKLM', 'NOPQRSTU']
+1 ['opqrstuv', 'wxyzABab', 'cdefghij', 'klmn QRST', 'UVWXYZ01', '23CDEFGH', 'IJKLMNOP']
+1 ['jklmnopq', 'rstuvwxy', 'zABabcde', 'fghi LMNO', 'PQRSTUVW', 'XYZ0123C', 'DEFGHIJK']
+0 ['efghijkl', 'mnopqrst', 'uvwxyzAB', 'abcd GHIJ', 'KLMNOPQR', 'STUVWXYZ', '0123CDEF']
+0 ['cdefghij', 'klmnopqr', 'stuvwxyz', 'ABab EFGH', 'IJKLMNOP', 'QRSTUVWX', 'YZ0123CD']
+1 ['abcdefgh', 'ijklmnop', 'qrstuvwx', 'yzAB CDEF', 'GHIJKLMN', 'OPQRSTUV', 'WXYZ0123']
+
+* sbt data flow
+
+0.  input: state, message_key
+1.  state = lfsr(64)
+1.a output state                                                                              state is fully known
+2.  cipherblock = fix_bit_perm(state)                                                         cipherblock is fully known
+3.  iterate 8 times
+  a rotate right both 28b halves of the message key by [5, 2, 2, 5, 5, 5, 2, 2]
+  b ctrl_words[i:0..3] = state[3-i] ^ msgkey_bits(some permutation)                           message key
+  c rotate state right by one byte
+  d for each nibble of the cipherblock, modify it based on ctrl_words & cipherblock           message key
+  e permute cipherblock bytes, new order: 3 4 6 7 2 1 5
+  f nibble swap cipherblock bytes if bits 26, 54, 1, 29, 4, 32, 7, 35 of message key are set  message key
+  g SBOX each cipherblock nibble
+4.  output: cipherblock
