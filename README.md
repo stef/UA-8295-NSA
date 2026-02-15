@@ -23,21 +23,22 @@ manuals and [https://www.cryptomuseum.com/crypto/philips/ua8295/sbt.htm](prelimi
  - `ROM.hex` and `SBT.rom`: the original firmware in Intel HEX and binary formats.
  - `ghidra_project.gpr`, `ghidra_project.rep` and `fixprint.py`: a Ghidra project
    containing the annotated firmware.
+ - `sbt.[ch]` a slightly optimized version of the crypto algorithm,
+   for use in analysis and attacks.
  - `mcu.py`: a simple 8051 emulator written purely in python, adapted from
    https://github.com/estarq/i8051emu (c) Paul Lloyd - MIT license
- - `emu-decrypt-a15-helloworld.py` & `emu-encrypt-a15-helloworld.py` two simple
+ - `emu-decrypt.py` & `emu-encrypt.py` two simple
    scripts using the python-based emulator running the firmware to encrypt and
    decrypt.
  - `analysis/`: a directory containing a lot of tools and experiments to
    understand the firmware.
  - `attacks/`: a directory containing a few (failed) attempts at an algebraic
    attack against the algorithm.
+ - `emu8051-3102.py`: emulation using an alternative emulator by Hugo
+   Villeneuve, get the headless fork from radicle: `rad:zRr7zaEsJMgoVsF3qYtsfRbadECa`
+   or you can get the patched emu8051 sources from
+   https://rad.ctrlc.hu/nodes/rad.ctrlc.hu/rad:zRr7zaEsJMgoVsF3qYtsfRbadECa
+   using git or a zip download.
  - `des-variant/`: the firmware for the original DES variant, only for comparison,
    not actively used in this project.
  - `notes.org`: random notes
-
- - bruteforce.c
- - docs
- - emu8051
- - emu8051-3102.py
- - pix
