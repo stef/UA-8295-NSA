@@ -2,7 +2,8 @@
 
 This project contains a fully reverse-engineered and re-implemented version of
 the NSA backdoored encryption algorithm of the UA-8295 Short-Burst Message
-Terminal.
+Terminal. It comes also with possibility to run the original crypto algorithm
+in two different emulators.
 
 > The UA-8295 was an Electronic Message Unit (EMU) 1 with built-in encryption, developed by Nokia in Finland and marketed from 1984 onwards by Philips Usfa in Eindhoven (Netherlands). It can be used with telephone and radio equipment, and is based on the Nokia DA-8520 message terminal; in the Finnish Army known as the Sanomalaite m/90 (SANLA). The intial version uses DES, but some versions use an encryption algorithm developed by the US National Security Agency (NSA).
 
